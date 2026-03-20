@@ -24,7 +24,7 @@ passport.use(
         const newUser = new User({
           githubId: profile.id,
           username: profile.username,
-          email: (profile.emails && profile.emails[0].value) || `${profile.username}@gmail`  , // Some providers return an array of emails
+          email: (profile.emails && profile.emails[0].value) || `${profile.username}@gmail.com`  , // Some providers return an array of emails
         });
  
         await newUser.save();

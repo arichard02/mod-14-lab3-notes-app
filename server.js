@@ -1,6 +1,6 @@
 import 'dotenv/config'
 
-import express from 'express'   
+import express from 'express'
 
 import './config/connection.js'
 
@@ -11,7 +11,14 @@ const app = express();
 const PORT = process.env.PORT || 3000;
  
 app.use(express.json());
+
+// make-believe frontend (login page)
+app.get('/', (req, res) => res.send('<a href="/api/users/auth/github"><button>Login with GitHub</button></a>'))
  
+// make-believe frontend (success page)
+app.get('/success', (req, res) => res.send('<h1>Success</h1>'))
+
+
 app.use('/api/notes', noteRoutes);
 app.use('/api/users', userRoutes);
  
